@@ -1,0 +1,29 @@
+id_incident,date_debut,duree_minutes,service_impacte,prestataire_tic,adherents_impactes,perte_donnees,statut
+INC-2025-011,2025-01-02T16:30:00,52,Paiement Prestations,DataLake Corp,118,Non,Clôturé
+INC-2025-005,2025-01-04T10:15:00,33,API Tiers Payant,PayMut Systems,108,Non,Clôturé
+INC-2025-006,2025-01-14T17:20:00,72,Paiement Prestations,TeleTrans Core,130,Non,Clôturé
+INC-2025-009,2025-03-08T09:15:00,56,API Tiers Payant,TeleTrans Core,9,Non,Clôturé
+INC-2025-010,2025-03-12T09:45:00,62,Paiement Prestations,CloudHealth SaaS,100,Non,Clôturé
+INC-2025-008,2025-05-14T18:45:00,48,Télétransmission NOEMIE,Interne,134,Non,Clôturé
+INC-2025-007,2025-05-27T12:50:00,61,Paiement Prestations,CloudHealth SaaS,6,Non,Clôturé
+INC-2025-004,2025-06-05T16:50:00,46,Espace Gestionnaires,DataLake Corp,54,Non,Clôturé
+INC-2025-003,2025-06-24T20:30:00,88,Portail Adhérents,DataLake Corp,111,Non,Clôturé
+INC-2025-001,2025-09-16T20:30:00,37,Portail Adhérents,DataLake Corp,7,Non,Clôturé
+INC-2025-002,2025-10-07T14:00:00,65,Messagerie Adhérents,TeleTrans Core,113,Non,En cours de résolution
+INC-2026-021,2026-01-20T14:20:00,73,Espace Gestionnaires,SecurID Connect,64,Non,Clôturé
+INC-2026-025,2026-03-20T13:45:00,35,Espace Gestionnaires,Interne,19,Non,Clôturé
+INC-2026-024,2026-04-01T16:40:00,19,Espace Gestionnaires,SecurID Connect,123,Non,Clôturé
+INC-2026-016,2026-05-03T16:45:00,90,API Tiers Payant,PayMut Systems,67,Non,Clôturé
+INC-2026-013,2026-05-10T14:50:00,66,Portail Adhérents,CloudHealth SaaS,43,Non,Clôturé
+INC-2026-026,2026-05-14T09:15:00,415,Télétransmission NOEMIE,TeleTrans Core,840,Non,Notifié ACPR
+INC-2026-012,2026-05-27T19:15:00,66,API Tiers Payant,CloudHealth SaaS,42,Non,Clôturé
+INC-2026-022,2026-07-04T09:10:00,86,Espace Gestionnaires,PayMut Systems,11,Non,Clôturé
+INC-2026-018,2026-08-08T15:20:00,82,Authentification SSO,SecurID Connect,138,Non,Clôturé
+INC-2026-020,2026-08-11T15:10:00,60,Paiement Prestations,CloudHealth SaaS,41,Non,Clôturé
+INC-2026-027,2026-09-03T14:40:00,185,Portail Adhérents,CloudHealth SaaS,420,Oui,En investigation
+INC-2026-014,2026-09-15T07:50:00,20,Portail Adhérents,Interne,41,Non,Clôturé
+INC-2026-023,2026-09-22T11:45:00,15,Authentification SSO,CloudHealth SaaS,58,Non,En cours de résolution
+INC-2026-015,2026-09-27T19:45:00,46,Portail Adhérents,DataLake Corp,122,Non,Clôturé
+INC-2026-019,2026-09-29T09:40:00,77,Portail Adhérents,SecurID Connect,58,Non,Clôturé
+INC-2026-017,2026-11-24T10:20:00,43,Espace Gestionnaires,CloudHealth SaaS,55,Non,Clôturé
+INC-2026-028,2026-11-26T08:05:00,310,Paiement Prestations,PayMut Systems,610,Non,En cours de résolution
