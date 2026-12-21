@@ -1,12 +1,27 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" class="dark">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>QualiMut — Cockpit Qualité de Données, Habilitations & DORA</title>
+		<script>
+			try {
+				const savedTheme = localStorage.getItem('qualimut-theme');
+				if (savedTheme === 'light') {
+					document.documentElement.classList.remove('dark');
+				} else {
+					document.documentElement.classList.add('dark');
+				}
+			} catch (_) {
+				document.documentElement.classList.add('dark');
+			}
+		</script>
 		%sveltekit.head%
 	</head>
-	<body data-sveltekit-preload-data="hover" class="bg-slate-50 text-slate-900 antialiased">
+	<body
+		data-sveltekit-preload-data="hover"
+		class="bg-slate-100 text-slate-900 antialiased selection:bg-emerald-500/20 selection:text-emerald-600 dark:bg-slate-950 dark:text-slate-100 dark:selection:text-emerald-300"
+	>
 		<div style="display: contents">%sveltekit.body%</div>
 	</body>
 </html>
