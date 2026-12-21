@@ -9,54 +9,41 @@
 
 	let { mobileOpen, onCloseMobile }: Props = $props();
 
-	const navItems = $derived([
-		{
-			href: '/',
-			label: 'Synthèse Exécutive',
-			sublabel: 'Vue globale & KPIs',
-			badge: `${cockpit.dataQualityReport.scores.global}/100`,
-			badgeTone: 'emerald' as const,
-			icon: 'grid'
-		},
-		{
-			href: '/qualite',
-			label: 'Qualité Référentiel',
-			sublabel: 'RH ↔ Mutuelle ↔ Soins',
-			badge: String(cockpit.dataQualityReport.resume.totalAnomalies),
-			badgeTone: 'amber' as const,
-			icon: 'database'
-		},
-		{
-			href: '/habilitations',
-			label: 'Revue Habilitations',
-			sublabel: 'IAM & Données Santé',
-			badge: String(cockpit.accessReport.anomalies.length),
-			badgeTone: 'sky' as const,
-			icon: 'shield'
-		},
-		{
-			href: '/dora',
-			label: 'Pilotage DORA',
-			sublabel: 'Incidents TIC & Tiers',
-			badge: `${cockpit.doraReport.kpis.incidentsMajeurs} maj.`,
-			badgeTone: 'rose' as const,
-			icon: 'activity'
-		}
-	]);
-
 	function isActive(href: string, currentPath: string): boolean {
 		if (href === '/') return currentPath === '/';
 		return currentPath.startsWith(href);
 	}
 
-	const badgeClasses = {
-		emerald:
-			'bg-emerald-500/15 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 border-emerald-500/30',
-		amber:
-			'bg-amber-500/15 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300 border-amber-500/30',
-		sky: 'bg-sky-500/15 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300 border-sky-500/30',
-		rose: 'bg-rose-500/15 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300 border-rose-500/30'
-	};
+	const navItems = $derived([
+		{
+			href: '/',
+			label: 'Synthèse',
+			meta: `${cockpit.dataQualityReport.scores.global}/100`,
+			icon: 'grid' as const,
+			active: isActive('/', page.url.pathname)
+		},
+		{
+			href: '/qualite',
+			label: 'Qualité référentiel',
+			meta: String(cockpit.dataQualityReport.resume.totalAnomalies),
+			icon: 'database' as const,
+			active: isActive('/qualite', page.url.pathname)
+		},
+		{
+			href: '/habilitations',
+			label: 'Revue habilitations',
+			meta: String(cockpit.accessReport.anomalies.length),
+			icon: 'shield' as const,
+			active: isActive('/habilitations', page.url.pathname)
+		},
+		{
+			href: '/dora',
+			label: 'Pilotage DORA',
+			meta: `${cockpit.doraReport.kpis.incidentsMajeurs} maj.`,
+			icon: 'activity' as const,
+			active: isActive('/dora', page.url.pathname)
+		}
+	]);
 </script>
 
 {#if mobileOpen}
@@ -64,132 +51,151 @@
 		type="button"
 		aria-label="Fermer le menu latéral"
 		onclick={onCloseMobile}
-		class="fixed inset-0 z-30 bg-slate-950/60 backdrop-blur-xs lg:hidden"
+		class="fixed inset-0 z-30 bg-black/50 lg:hidden"
 	></button>
 {/if}
 
 <aside
-	class="fixed inset-y-0 left-0 z-40 flex w-68 flex-col border-r border-slate-200 bg-white transition-transform duration-200 lg:static lg:translate-x-0 dark:border-slate-800/90 dark:bg-slate-900 {mobileOpen
+	class="qm-transition-transform fixed inset-y-0 left-0 z-40 flex w-64 shrink-0 flex-col border-r border-[var(--border-hairline)] bg-[var(--bg-sidebar)] lg:static lg:translate-x-0 {mobileOpen
 		? 'translate-x-0'
 		: '-translate-x-full'}"
 >
-	<!-- Identité visuelle -->
-	<div class="flex h-16 items-center gap-3 border-b border-slate-200 px-5 dark:border-slate-800">
+	<!-- Marque sobre (glyphe plat uni + wordmark) -->
+	<div class="flex h-16 items-center gap-3 border-b border-[var(--border-hairline)] px-4">
 		<div
-			class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 text-sm font-bold text-white shadow-sm"
+			class="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[var(--accent)] text-[var(--accent-on-solid)]"
+			aria-hidden="true"
 		>
-			QM
+			<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+				<rect x="4" y="4" width="6" height="6" rx="1" />
+				<rect x="14" y="4" width="6" height="6" rx="1" />
+				<rect x="4" y="14" width="6" height="6" rx="1" />
+				<path d="m14 17 2 2 4-4" />
+			</svg>
 		</div>
 		<div class="min-w-0">
-			<div class="flex items-center gap-2">
-				<span class="truncate text-base font-bold tracking-tight text-slate-900 dark:text-white">
-					QualiMut
-				</span>
-				<span
-					class="rounded-md bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-emerald-700 uppercase dark:text-emerald-400"
-				>
-					Audit
-				</span>
-			</div>
-			<p class="truncate text-[11px] text-slate-500 dark:text-slate-400">
-				Qualité • IAM Santé • DORA
-			</p>
+			<span class="block truncate text-base leading-none font-medium text-[var(--text-primary)]">
+				QualiMut
+			</span>
+			<span class="mt-1 block truncate text-xs leading-none text-[var(--text-muted)]">
+				Audit interne Mutuelle
+			</span>
 		</div>
 	</div>
 
-	<!-- Navigation principale -->
-	<nav class="flex-1 space-y-1.5 overflow-y-auto px-3 py-4" aria-label="Navigation principale">
-		<p class="px-2.5 pb-1 text-[10px] font-semibold tracking-wider text-slate-400 uppercase dark:text-slate-500">
-			Modules de contrôle
-		</p>
-		{#each navItems as item (item.href)}
-			<a
-				href={item.href}
-				onclick={onCloseMobile}
-				class="group flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 transition {isActive(
-					item.href,
-					page.url.pathname
-				)
-					? 'bg-emerald-500/10 text-emerald-700 ring-1 ring-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300'
-					: 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white'}"
-			>
-				<div class="flex min-w-0 items-center gap-3">
-					<span
-						class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition {isActive(
-							item.href,
-							page.url.pathname
-						)
-							? 'bg-emerald-600 text-white shadow-xs'
-							: 'bg-slate-100 text-slate-500 group-hover:text-slate-800 dark:bg-slate-800 dark:text-slate-400 dark:group-hover:text-slate-200'}"
-					>
-						{#if item.icon === 'grid'}
-							<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-								<rect x="3" y="3" width="7" height="7" rx="1" />
-								<rect x="14" y="3" width="7" height="7" rx="1" />
-								<rect x="14" y="14" width="7" height="7" rx="1" />
-								<rect x="3" y="14" width="7" height="7" rx="1" />
-							</svg>
-						{:else if item.icon === 'database'}
-							<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-								<ellipse cx="12" cy="5" rx="9" ry="3" />
-								<path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
-								<path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3" />
-							</svg>
-						{:else if item.icon === 'shield'}
-							<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-								<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-								<path d="m9 12 2 2 4-4" />
-							</svg>
-						{:else}
-							<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-								<polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
-							</svg>
-						{/if}
-					</span>
-					<div class="min-w-0">
-						<p class="truncate text-sm font-semibold">{item.label}</p>
-						<p class="truncate text-[11px] text-slate-400 dark:text-slate-500">{item.sublabel}</p>
-					</div>
-				</div>
-				<span
-					class="shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-semibold {badgeClasses[
-						item.badgeTone
-					]}"
+	<!-- Navigation principale (lignes 36px, grille 4px, sans badges colorés) -->
+	<nav class="flex-1 overflow-y-auto px-3 py-4" aria-label="Navigation principale">
+		<p class="mt-2 mb-2 px-3 text-xs text-[var(--text-muted)]">Modules de contrôle</p>
+		<div class="space-y-1">
+			{#each navItems as item (item.href)}
+				<a
+					href={item.href}
+					onclick={onCloseMobile}
+					aria-current={item.active ? 'page' : undefined}
+					class="qm-transition-colors group flex h-9 items-center justify-between gap-2 rounded-lg border px-3 text-sm {item.active
+						? 'border-[var(--border-hairline)] bg-[var(--bg-raised)] font-medium text-[var(--text-primary)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
+						: 'border-transparent font-normal text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'}"
 				>
-					{item.badge}
-				</span>
-			</a>
-		{/each}
+					<div class="flex min-w-0 items-center gap-2.5">
+						<span
+							class="flex h-4 w-4 shrink-0 items-center justify-center {item.active
+								? 'text-[var(--accent-text)]'
+								: 'text-[var(--text-muted)] group-hover:text-[var(--text-secondary)]'}"
+						>
+							{#if item.icon === 'grid'}
+								<svg
+									class="h-4 w-4"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.5"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								>
+									<rect x="3" y="3" width="7" height="7" rx="1" />
+									<rect x="14" y="3" width="7" height="7" rx="1" />
+									<rect x="14" y="14" width="7" height="7" rx="1" />
+									<rect x="3" y="14" width="7" height="7" rx="1" />
+								</svg>
+							{:else if item.icon === 'database'}
+								<svg
+									class="h-4 w-4"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.5"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								>
+									<ellipse cx="12" cy="5" rx="9" ry="3" />
+									<path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+									<path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3" />
+								</svg>
+							{:else if item.icon === 'shield'}
+								<svg
+									class="h-4 w-4"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.5"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								>
+									<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+									<path d="m9 12 2 2 4-4" />
+								</svg>
+							{:else}
+								<svg
+									class="h-4 w-4"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.5"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								>
+									<polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+								</svg>
+							{/if}
+						</span>
+						<span class="truncate">{item.label}</span>
+					</div>
+					<span class="shrink-0 font-mono text-xs tabular-nums text-[var(--text-muted)]">
+						{item.meta}
+					</span>
+				</a>
+			{/each}
+		</div>
 	</nav>
 
-	<!-- Pied de barre latérale : statut du jeu de données -->
-	<div class="border-t border-slate-200 p-4 dark:border-slate-800">
-		<div class="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950/70">
+	<!-- Signature d'audit : timbre d'arrêté en monospace -->
+	<div class="border-t border-[var(--border-hairline)] p-4">
+		<div class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] p-3">
 			<div class="flex items-center justify-between gap-2">
-				<span class="flex items-center gap-1.5 text-xs font-semibold text-slate-800 dark:text-slate-200">
+				<span class="flex items-center gap-2 text-xs font-medium text-[var(--text-primary)]">
 					<span
-						class="h-2 w-2 rounded-full {cockpit.datasetMode === 'demo'
-							? 'bg-emerald-500'
-							: 'bg-sky-500'}"
+						class="h-1.5 w-1.5 rounded-full {cockpit.datasetMode === 'demo'
+							? 'bg-[var(--accent-text)]'
+							: 'bg-[var(--sem-warning)]'}"
 					></span>
-					{cockpit.datasetMode === 'demo' ? 'Mode Démo actif' : 'Lot CSV importé'}
+					{cockpit.datasetMode === 'demo' ? 'Jeu démo actif' : 'Lot CSV importé'}
 				</span>
 				{#if cockpit.datasetMode === 'custom'}
 					<button
 						type="button"
 						onclick={() => void cockpit.loadDemoDataset()}
-						class="text-[11px] font-medium text-emerald-600 underline hover:text-emerald-500 dark:text-emerald-400"
+						class="qm-transition-colors text-xs text-[var(--accent-text)] hover:underline"
 					>
-						Démo
+						Réinitialiser
 					</button>
 				{/if}
 			</div>
-			<p class="mt-1.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
-				{cockpit.rhEffectifs.length} RH • {cockpit.mutuelleAdherents.length} Adhérents •
-				{cockpit.prestationsSante.length} Soins
+			<p class="mt-2 font-mono text-xs tabular-nums text-[var(--text-secondary)]">
+				{cockpit.rhEffectifs.length} RH · {cockpit.mutuelleAdherents.length} adh. ·
+				{cockpit.prestationsSante.length} soins
 			</p>
-			<p class="mt-0.5 text-[10px] text-slate-400 dark:text-slate-500">
-				100 % données synthétiques • Arrêté 20/12/2026
+			<p class="mt-1 font-mono text-xs tabular-nums text-[var(--text-muted)]">
+				Arrêté 20/12/2026 · Synthétique
 			</p>
 		</div>
 	</div>

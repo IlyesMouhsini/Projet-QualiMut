@@ -2,20 +2,111 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+	--font-sans:
+		'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+		sans-serif;
+	--font-mono:
+		'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+	/* Graphite Light Ramp */
+	--bg-sidebar: #f4f4f5;
+	--bg-page: #fafafa;
+	--bg-card: #ffffff;
+	--bg-raised: #f4f4f5;
+	--bg-hover: #ececef;
+
+	--border-hairline: rgba(23, 23, 23, 0.08);
+	--border-strong: rgba(23, 23, 23, 0.16);
+
+	--text-primary: #171717;
+	--text-secondary: #525252;
+	--text-muted: #737373;
+
+	/* Accent institutionnel (contraste >= 4.5:1 sur fond clair et texte blanc sur fond accent) */
+	--accent: #007a4b;
+	--accent-hover: #00663e;
+	--accent-text: #007a4b;
+	--accent-subtle: rgba(0, 122, 75, 0.08);
+	--accent-border: rgba(0, 122, 75, 0.24);
+	--accent-on-solid: #ffffff;
+
+	/* Sémantique adoucie */
+	--sem-positive: #16a34a;
+	--sem-positive-bg: rgba(22, 163, 74, 0.09);
+	--sem-warning: #b45309;
+	--sem-warning-bg: rgba(180, 83, 9, 0.09);
+	--sem-negative: #dc2626;
+	--sem-negative-bg: rgba(220, 38, 38, 0.08);
+
+	/* Profondeur & Motion */
+	--shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+	--shadow-float: 0 8px 24px rgba(0, 0, 0, 0.08);
+	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark {
+	/* Graphite Dark Ramp */
+	--bg-sidebar: #0f0f10;
+	--bg-page: #141415;
+	--bg-card: #19191b;
+	--bg-raised: #232325;
+	--bg-hover: #2a2a2d;
+
+	--border-hairline: rgba(237, 237, 237, 0.08);
+	--border-strong: rgba(237, 237, 237, 0.16);
+
+	--text-primary: #ededed;
+	--text-secondary: #a1a1a6;
+	--text-muted: #85858b;
+
+	/* Accent institutionnel en mode sombre */
+	--accent: #007a4b;
+	--accent-hover: #008f58;
+	--accent-text: #4cc38a;
+	--accent-subtle: rgba(76, 195, 138, 0.1);
+	--accent-border: rgba(76, 195, 138, 0.24);
+	--accent-on-solid: #ffffff;
+
+	/* Sémantique adoucie */
+	--sem-positive: #4cc38a;
+	--sem-positive-bg: rgba(76, 195, 138, 0.12);
+	--sem-warning: #e5a93c;
+	--sem-warning-bg: rgba(229, 169, 60, 0.12);
+	--sem-negative: #e5484d;
+	--sem-negative-bg: rgba(229, 72, 77, 0.12);
+
+	/* Profondeur & Motion */
+	--shadow-sm: none;
+	--shadow-float: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
 @layer base {
 	html {
-		font-family:
-			'Inter',
-			ui-sans-serif,
-			system-ui,
-			-apple-system,
-			BlinkMacSystemFont,
-			'Segoe UI',
-			Roboto,
-			sans-serif;
+		font-family: var(--font-sans);
+		background-color: var(--bg-page);
+		color: var(--text-primary);
+		font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
 	}
 
-	/* Scrollbar discrète adaptée au cockpit */
+	body {
+		background-color: var(--bg-page);
+		color: var(--text-primary);
+	}
+
+	::selection {
+		background-color: var(--accent-subtle);
+		color: var(--accent-text);
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--accent-text);
+		outline-offset: 2px;
+	}
+
+	/* Scrollbar discrète adaptée à la rampe Graphite */
 	::-webkit-scrollbar {
 		width: 8px;
 		height: 8px;
@@ -24,10 +115,22 @@
 		background: transparent;
 	}
 	::-webkit-scrollbar-thumb {
-		background: rgba(100, 116, 139, 0.35);
-		border-radius: 9999px;
+		background: var(--border-strong);
+		border-radius: 4px;
 	}
 	::-webkit-scrollbar-thumb:hover {
-		background: rgba(100, 116, 139, 0.55);
+		background: var(--text-muted);
 	}
+}
+
+.qm-transition-colors {
+	transition-property: color, background-color, border-color;
+	transition-duration: 150ms;
+	transition-timing-function: var(--ease-out);
+}
+
+.qm-transition-transform {
+	transition-property: transform, opacity;
+	transition-duration: 200ms;
+	transition-timing-function: var(--ease-out);
 }
