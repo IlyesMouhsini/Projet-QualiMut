@@ -7,7 +7,7 @@
 
 ## Liens rapides
 
-- **Démo en ligne (Vercel)** : `https://qualimut.vercel.app` *(à remplacer après votre premier déploiement Vercel — Mode Démo préchargé en 1 clic)*
+- **Démo en ligne (Vercel)** : https://projet-quali-mut.vercel.app/
 - **Procédure opérationnelle (1 page)** : [docs/PROCEDURE_REPORTING_MENSUEL.md](docs/PROCEDURE_REPORTING_MENSUEL.md)
 - **Automatisation Excel & Power Query** : [excel-powerquery/GUIDE_EXCEL_TCD.md](excel-powerquery/GUIDE_EXCEL_TCD.md)
 - **Générateur de données synthétiques** : [scripts/generate_data.py](scripts/generate_data.py)
